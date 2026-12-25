@@ -251,7 +251,7 @@ function story(){
  const el=add(main,'section','','story')
  add(el,'div','✦   ПИСЬМО ОТ РЯФА   ✦','date')
  const pic=add(add(el,'figure'),'img')
- pic.src='letter.png';pic.alt='Ряф с письмом у ёлки'
+ pic.src='letter.png?v=7';pic.alt='Ряф с письмом у ёлки'
  const h=add(el,'h1','Привет! Это я, Ряф.')
  h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
  add(el,'p','У меня для тебя маленький тест. Восемь вопросов про вас двоих и про то, что делает Новый год твоим.')
@@ -286,7 +286,7 @@ function render(){
  main.replaceChildren()
  const el=add(main,'section'),i=s.step
  if(i<0){
-  const preload=new Image();preload.src='letter.png'
+  const preload=new Image();preload.src='letter.png?v=7'
   el.className='cover'
   add(el,'div','✦   31 ДЕКАБРЯ 2026   ✦','date')
   el.append(document.querySelector('#scene').content.cloneNode(true))
@@ -347,7 +347,7 @@ function render(){
 }
 function finish(el){
  add(el,'h1','Наш вечер вдвоём')
- const pic=add(el,'img','','stamp');pic.alt='Ряф с новогодним письмом';pic.src='letter.png'
+ const pic=add(el,'img','','stamp');pic.alt='Ряф с новогодним письмом';pic.src='letter.png?v=7'
  if(!s.sent)add(el,'small','Проверь ответы. Нажми на карандаш, если захочешь что-то изменить.')
  const lines=['31 декабря 2026 ♥']
  labels.forEach((label,i)=>{

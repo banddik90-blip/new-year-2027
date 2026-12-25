@@ -116,6 +116,19 @@ textarea{resize:vertical;min-height:128px}
   button:not(.plain):active{transform:scale(.965)}
  }
 }
+nav{position:relative}
+.oldCount{position:absolute;right:0;pointer-events:none}
+.pages{position:relative;display:flow-root}
+.page{display:flow-root}
+.outgoing{position:absolute;left:0;top:0;width:100%;pointer-events:none;user-select:none;z-index:1}
+.outgoing .picked{background:linear-gradient(115deg,#caffe948,#fff7ce54,#ffb88342);border-color:#ffefb9;box-shadow:var(--edge),0 0 22px #ffc78070}
+.outgoing .picked.option:after{content:"✓";font-size:19px}
+section.turning{animation:none;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .track div{animation-duration:.69s;animation-timing-function:cubic-bezier(.33,.03,.17,1)}
+ .page button.option:before{animation-delay:.38s}
+ .outgoing button.option:before{animation:none}
+}
 </style>
 <body><div id="night" aria-hidden="true"></div><div id="snow" aria-hidden="true"></div><svg id="pine" viewBox="0 0 420 55" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="warm"><stop stop-color="#fff3ac"/><stop offset=".25" stop-color="#ffbf51" stop-opacity=".65"/><stop offset="1" stop-color="#ff9844" stop-opacity="0"/></radialGradient><g id="twig"><path d="M-5 0Q35 16 83 11" stroke="#67472d" fill="none"/><path d="M0 0l12 -9m-12 9l11 12" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M3 1l11 -10m-11 10l10 11" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M6 2l10 -11m-10 11l9 10" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M9 3l9 -12m-9 12l8 9" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M12 4l8 -9m-8 9l7 8" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M15 5l7 -10m-7 10l11 7" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M18 6l12 -11m-12 11l10 12" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M21 7l11 -12m-11 12l9 11" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M24 8l10 -9m-10 9l8 10" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M27 8l9 -10m-9 10l7 9" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M30 9l8 -11m-8 11l11 8" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M33 10l7 -12m-7 12l10 7" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M36 10l12 -9m-12 9l9 12" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M39 11l11 -10m-11 10l8 11" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M42 11l10 -11m-10 11l7 10" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M45 12l9 -12m-9 12l11 9" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M48 12l8 -9m-8 9l10 8" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M51 12l7 -10m-7 10l9 7" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M54 12l12 -11m-12 11l8 12" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M57 12l11 -12m-11 12l7 11" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M60 12l10 -9m-10 9l11 10" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M63 12l9 -10m-9 10l10 9" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M66 12l8 -11m-8 11l9 8" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M69 12l7 -12m-7 12l8 7" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M72 12l12 -9m-12 9l7 12" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M75 12l11 -10m-11 10l11 11" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M78 12l10 -11m-10 11l10 10" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M81 11l9 -12m-9 12l9 9" stroke="#397669" stroke-width="2" stroke-linecap="round"/></g></defs><path d="M-5 3Q105 67 210 8Q315 67 425 3" stroke="#49231e" stroke-width="1.5" fill="none"/><use href="#twig"/><use href="#twig" transform="rotate(32)"/><use href="#twig" transform="translate(420) scale(-1 1)"/><use href="#twig" transform="translate(420) scale(-1 1) rotate(32)"/><g transform="translate(10 9) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(35 21) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(60 30) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.06s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(85 35) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.59s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(110 36) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-2.12s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(135 34) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(160 29) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(185 20) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.06s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(210 8) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.59s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(235 20) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-2.12s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(260 29) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(285 34) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(310 36) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.06s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(335 35) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.59s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(360 30) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-2.12s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(385 21) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(410 9) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g></svg>
 <template id="scene"><div class="glow"><div class="orb"><img src="ryaf.png" width="1024" height="1536" alt="Ряф в новогодней шапочке с сердцем в лапках"><div class="flurry" aria-hidden="true"></div></div></div></template>
@@ -170,6 +183,64 @@ for(let j=0;j<26;j++){
  b.style.cssText='left:'+(Math.random()*104-6)+'%;top:'+Math.random()*100+'%;--size:'+(23+Math.random()*100)+'px'
 }
 flakes(document.getElementById('snow'),64)
+// Keep focus and the keyboard on the new form while the previous question exits.
+let lockedUntil=0
+main.addEventListener('click',e=>{
+ if(e.target.closest('button')&&performance.now()<lockedUntil&&!motion.matches){
+  e.preventDefault();e.stopImmediatePropagation()
+ }
+},true)
+function turnPage(old,el,oldHeight){
+ if(!old||motion.matches||!el.animate||!old.dataset.step||!el.dataset.step)return
+ const from=Number(old.dataset.step),to=Number(el.dataset.step)
+ if(from===to&&old.dataset.custom===el.dataset.custom)return
+ const dir=from===to?(s.custom?1:-1):(to>from?1:-1)
+ const ease='cubic-bezier(.22,.78,.2,1)'
+ const incoming=el.querySelector('.page')
+ const outgoing=old.querySelector('.page')
+ const height=el.offsetHeight
+ lockedUntil=performance.now()+330
+ el.classList.add('turning')
+ if(outgoing&&incoming&&from<size&&to<size){
+  const ghost=outgoing
+  ghost.setAttribute('aria-hidden','true')
+  ghost.inert=true
+  ghost.classList.add('outgoing')
+  ghost.querySelectorAll('button,input,textarea').forEach(x=>{x.tabIndex=-1})
+  incoming.parentElement.append(ghost)
+  const exit=ghost.animate([
+   {opacity:1,transform:'translateX(0) scale(1)'},
+   {opacity:1,transform:'translateX('+(-dir*2)+'%) scale(.985)',offset:.32},
+   {opacity:0,transform:'translateX('+(-dir*37)+'%) scale(.91)'}
+  ],{duration:315,easing:'ease-in',fill:'forwards'})
+  exit.onfinish=exit.oncancel=()=>ghost.remove()
+  setTimeout(()=>ghost.remove(),450)
+ }
+ const number=el.querySelector('nav span')
+ if(number&&from!==to){
+  const before=old.querySelector('nav span')
+  if(before&&before.textContent!==number.textContent){
+   const prev=before.cloneNode(true)
+   prev.className='oldCount';prev.setAttribute('aria-hidden','true')
+   number.parentElement.append(prev)
+   prev.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY('+(-dir*18)+'px)'}],{duration:225,fill:'forwards'})
+   setTimeout(()=>prev.remove(),260)
+  }
+  number.animate([{opacity:0,transform:'translateY('+(dir*18)+'px)'},{opacity:1,transform:'none'}],{delay:125,duration:350,easing:ease,fill:'backwards'})
+ }
+ const mascot=el.querySelector('.track img')
+ if(mascot&&from!==to)mascot.animate([{transform:'none'},{transform:'translateY(-9px) rotate('+(dir*9)+'deg)',offset:.44},{transform:'translateY(1px) rotate('+(-dir*5)+'deg)',offset:.8},{transform:'none'}],{duration:660,easing:'ease-in-out'})
+ if(incoming){
+  Array.from(incoming.children).forEach((item,n)=>{
+   item.animate([{opacity:0,transform:'translateX('+(dir*48)+'px) scale(.97)'},{opacity:1,transform:'none'}],
+   {delay:195+Math.min(n,6)*47,duration:460,easing:ease,fill:'backwards'})
+  })
+ }
+ if(oldHeight&&height&&Math.abs(oldHeight-height)>1&&from<size&&to<size){
+  const resize=el.animate([{height:oldHeight+'px'},{height:height+'px'}],{duration:560,easing:'cubic-bezier(.4,0,.2,1)'})
+  resize.onfinish=resize.oncancel=()=>el.classList.remove('turning')
+ }else setTimeout(()=>el.classList.remove('turning'),560)
+}
 function gloss(e){
  const b=e.target.closest('button')
  if(!b||b.disabled||motion.matches||!Element.prototype.animate)return
@@ -186,6 +257,7 @@ function gloss(e){
 main.addEventListener('pointerdown',gloss)
 main.addEventListener('click',e=>{
  if(!e.target.closest('button'))return
+ e.target.closest('button').classList.add('picked')
  if(e.detail===0)gloss(e)
  pulse(9)
 },true)
@@ -251,7 +323,7 @@ function story(){
  const el=add(main,'section','','story')
  add(el,'div','✦   ПИСЬМО ОТ РЯФА   ✦','date')
  const pic=add(add(el,'figure'),'img')
- pic.src='letter.png?v=7';pic.alt='Ряф с письмом у ёлки'
+ pic.src='letter.png?v=8';pic.alt='Ряф с письмом у ёлки'
  const h=add(el,'h1','Привет! Это я, Ряф.')
  h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
  add(el,'p','У меня для тебя маленький тест. Восемь вопросов про вас двоих и про то, что делает Новый год твоим.')
@@ -282,11 +354,13 @@ main.addEventListener('pointermove',e=>{
 
 let progress=0
 function render(){
+ const old=main.firstElementChild
+ const oldHeight=old?.getBoundingClientRect().height
  document.getElementById('party')?.remove()
  main.replaceChildren()
  const el=add(main,'section'),i=s.step
  if(i<0){
-  const preload=new Image();preload.src='letter.png?v=7'
+  const preload=new Image();preload.src='letter.png?v=8'
   el.className='cover'
   add(el,'div','✦   31 ДЕКАБРЯ 2026   ✦','date')
   el.append(document.querySelector('#scene').content.cloneNode(true))
@@ -295,6 +369,8 @@ function render(){
   add(el,'p',intro)
   button(el,'Собрать наш вечер  →',story,'primary')
  }else{
+  el.dataset.step=String(i)
+  el.dataset.custom=String(s.custom)
   const nav=add(el,'nav')
   button(nav,'← Назад',()=>{
    if(s.custom){s.custom=false;save();render()}
@@ -307,47 +383,49 @@ function render(){
   progress=Math.min(100,(i+1)*100/size)
   track.style.width=progress+'%'
   const mascot=add(track,'img');mascot.alt='';mascot.src='ryaf.png'
-  if(i===size)finish(el)
+  const page=add(add(el,'div','','pages'),'div','','page')
+  if(i===size)finish(page,el)
   else{
    const [q,...items]=i===1?branches[s.a[0]]:questions[i]
-   add(el,'div',chapters[i],'chapter')
-   add(el,'h1',q)
-   if(i===2)add(el,'p','Новогодний фильм смотрим обязательно. В этот раз включим твой любимый ♥')
-   if(i===5)add(el,'p','Расскажи мне один момент, который хочется сохранить. Можно совсем коротко.')
+   add(page,'div',chapters[i],'chapter')
+   add(page,'h1',q)
+   if(i===2)add(page,'p','Новогодний фильм смотрим обязательно. В этот раз включим твой любимый ♥')
+   if(i===5)add(page,'p','Расскажи мне один момент, который хочется сохранить. Можно совсем коротко.')
    if(i===2&&!s.custom)celebrate()
    if(s.custom||hints[i]){
-    const form=add(el,'form')
+    const form=add(page,'form')
     const field=add(form,i===5||i===7?'textarea':'input')
     field.placeholder=hints[i]||'Свой вариант';field.setAttribute('aria-label',field.placeholder)
     field.maxLength=i===5||i===7?900:180;field.enterKeyHint=i===5||i===7?'enter':'done';field.required=true
     field.value=s.draft[i]??(hints[i]&&s.a[i]!=='Оставлю на потом'?s.a[i]||'':'')
     field.oninput=e=>{typePulse(e);field.setCustomValidity('');s.draft[i]=field.value;save()}
     add(form,'button','Готово  →','primary')
-    if(i===5||i===7)button(el,'Оставлю на потом',()=>answer('Оставлю на потом'),'plain')
+    if(i===5||i===7)button(page,'Оставлю на потом',()=>answer('Оставлю на потом'),'plain')
     if(i===1&&items.length){
-     add(el,'small','Или выбери новогодний мультик')
-     for(const title of items)button(el,title,()=>{s.draft[i]=title;answer(title)},'option')
+     add(page,'small','Или выбери новогодний мультик')
+     for(const title of items)button(page,title,()=>{s.draft[i]=title;answer(title)},'option')
     }
     form.onsubmit=e=>{
      e.preventDefault()
-     if(field.value.trim())answer(field.value)
+     if(field.value.trim()){form.querySelector('button').classList.add('picked');answer(field.value)}
      else{field.setCustomValidity('Напиши пару слов');field.reportValidity()}
     }
     if(s.custom||(i===1&&!items.length)){field.focus();requestAnimationFrame(()=>field.scrollIntoView({block:'center'}))}
    }else{
 
-    for(const v of items)button(el,v,()=>answer(v),'option'+(v===s.a[i]?' chosen':''))
-    if(i)button(el,'Свой вариант',()=>{s.custom=true;save();render()},'option'+(s.a[i]&&!items.includes(s.a[i])?' chosen':''))
+    for(const v of items)button(page,v,()=>answer(v),'option'+(v===s.a[i]?' chosen':''))
+    if(i)button(page,'Свой вариант',()=>{s.custom=true;save();render()},'option'+(s.a[i]&&!items.includes(s.a[i])?' chosen':''))
 
    }
   }
  }
+ turnPage(old,el,oldHeight)
  if(!storage)add(el,'small','Браузер не сохраняет черновик. Оставь вкладку открытой.')
  if(!s.custom&&(i!==1||s.a[0]==='Мультик')){const h=el.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)}
 }
-function finish(el){
+function finish(el,section){
  add(el,'h1','Наш вечер вдвоём')
- const pic=add(el,'img','','stamp');pic.alt='Ряф с новогодним письмом';pic.src='letter.png?v=7'
+ const pic=add(el,'img','','stamp');pic.alt='Ряф с новогодним письмом';pic.src='letter.png?v=8'
  if(!s.sent)add(el,'small','Проверь ответы. Нажми на карандаш, если захочешь что-то изменить.')
  const lines=['31 декабря 2026 ♥']
  labels.forEach((label,i)=>{
@@ -363,23 +441,23 @@ function finish(el){
  const data=JSON.stringify({ticket,answers:s.a})
  const send=button(el,'Отправить результат',async()=>{
   if(!receiver){status.textContent='Это просмотр открытки. Для отправки нужна личная ссылка.';return}
-  el.querySelectorAll('button').forEach(b=>b.disabled=true);send.textContent='Отправляю…'
+  section.querySelectorAll('button').forEach(b=>b.disabled=true);send.textContent='Отправляю…'
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),12000)
   try{
    const r=await fetch(receiver,{method:'POST',credentials:'omit',redirect:'error',signal:controller.signal,
     headers:{'Content-Type':'application/json'},body:data})
-   if(r.status===409){el.querySelectorAll('button').forEach(b=>b.disabled=false);send.disabled=true;status.textContent='По этому приглашению уже есть ответ. Повторно ничего не отправлено.';send.textContent='Приглашение использовано';return}
+   if(r.status===409){section.querySelectorAll('button').forEach(b=>b.disabled=false);send.disabled=true;status.textContent='По этому приглашению уже есть ответ. Повторно ничего не отправлено.';send.textContent='Приглашение использовано';return}
    if(r.status!==201)throw Error()
    send.textContent='Отправлено ♥';completed(send,[18,55,28])
    status.textContent='Ряф передал твои ответы. До встречи!';s.sent=true;save();render();celebrate()
   }catch{
    status.textContent='Нет подтверждения. Проверь соединение и попробуй ещё раз.'
-   el.querySelectorAll('button').forEach(b=>b.disabled=false);send.textContent='Отправить результат'
+   section.querySelectorAll('button').forEach(b=>b.disabled=false);send.textContent='Отправить результат'
   }finally{clearTimeout(timer)}
  },'primary')
  if(!receiver){send.hidden=true;status.textContent='Предпросмотр · для отправки нужна личная ссылка.'}
- else if(s.sent===true){send.hidden=true;status.textContent='Письмо сохранено ♥';el.querySelectorAll('.edit,nav button').forEach(b=>b.hidden=true)}
+ else if(s.sent===true){send.hidden=true;status.textContent='Письмо сохранено ♥';section.querySelectorAll('.edit,nav button').forEach(b=>b.hidden=true)}
  else status.textContent='Твои ответы увидит автор приглашения. Отправить можно один раз.'
  button(el,'Скопировать ответы',()=>copyAnswers('Скопировано ♥'),'copy')
  async function copyAnswers(message){

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#64112a">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Наше 31 декабря</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#ffefd6;background:radial-gradient(ellipse at 50% 30%,#96243b,#64112a 70%,#430f20);font:17px/1.45 system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding: max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.6px 1.6px at 12px 20px,#fff8,transparent) 0 0/103px 119px, radial-gradient(2px 2px at 62px 38px,#ffc88f66,transparent) 0 0/141px 89px}
+main{width:min(100%,410px);min-width:0;position:relative;text-align:center;overflow-wrap:anywhere}
+h1{font:normal clamp(30px,8vw,40px)/1.09 Georgia,serif;text-wrap:balance;margin:22px 0;outline:none}
+.cover h1{font-size:clamp(39px,11vw,56px);margin:0}
+p{margin:14px auto 22px;max-width:34ch;text-wrap:pretty}
+.date{font-size:13px;font-weight:600;letter-spacing:3px;color:#ffda99}
+.glow{position:relative;margin:12px auto;width:85%;background:radial-gradient(ellipse closest-side,#ffc55a60,transparent)}
+.glow img{display:block;width:auto;height:clamp(170px,38svh,360px);max-width:100%;object-fit:contain;margin:auto}
+.glow:after,.glow:before{content:'✦';position:absolute;top:24%;left:10%;color:#ffd697;font-size:26px}
+.glow:after{top:65%;left:84%;font-size:20px}
+button:disabled{opacity:.65}
+#notice{margin:12px 0}
+.track img{position:absolute;height:55px;bottom:-6px;right:0}
+.track{margin-top:30px}
+.track div:after{display:none}
+button,input,textarea{font:inherit;color:inherit;width:100%;border-radius:16px;border:1px solid #ffddb784;background:#510f2477;padding:13px 15px;min-height:52px;margin:5px 0}
+button{cursor:pointer;touch-action:manipulation;font-weight:550}
+button:active,.chosen{background:#ffefd629;border-color:#fff1d2}
+button:focus-visible,input:focus-visible{outline:3px solid #ffcb71;outline-offset:2px}
+.primary{color:#70162d;background:#fff0d6;border:none;font-weight:700;box-shadow:0 5px 0 #440e1d55}
+.primary:active{background:#ffce93}
+.plain{background:none;border:none;min-height:44px;padding:8px 0;font-size:16px;margin:0}
+nav,.option,.row{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px}
+nav button,.row button{width:auto;flex:none}
+nav,small{font-size:14px;color:#f9d5bd}
+.track{height:3px;background:#ffffff30;margin:6px 0 28px}
+.track div{height:100%;background:#ffcf8d;position:relative}
+.track div:after{content:"✦";position:absolute;right:-6px;top:-11px;color:#ffcf8d}
+.option:after{content:"›";font:24px/1 Georgia;color:#ffda99}
+.chosen:after{content:"✓";font-size:18px}
+.row{border-bottom:1px solid #ffdfc244;padding:6px 0}
+.row div{min-width:0;white-space:pre-wrap}
+.row button{font-size:14px;text-decoration:underline}
+input,textarea{background:#fff5e6;color:#57162a}
+small{display:block;margin:10px auto}
+@media(prefers-reduced-motion:no-preference){
+section{animation:appear .43s cubic-bezier(.2,.7,.2,1) both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+.glow:before,.glow:after{animation:sparkle 2.8s ease-in-out infinite alternate}
+.glow:after{animation-delay:-2s}
+@keyframes sparkle{from{opacity:.38;transform:scale(.76) rotate(-12deg)}to{opacity:1;transform:scale(1.2) rotate(15deg)}}
+body:before{animation:snowfall 28s linear infinite}
+@keyframes snowfall{to{background-position:0 238px,0 267px}}
+.track div{animation:grow .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes grow{from{width:var(--old)}}
+button{transition:background .22s,transform .2s}
+button:active{transform:scale(.975)}
+}
+</style>
+<template id="scene"><div class="glow"><img src="ryaf.png" width="1024" height="1536" alt="Ряф в новогодней шапочке с сердцем в лапках"></div></template>
+<main><noscript>Чтобы открыть открытку, включи JavaScript.</noscript></main>
+<script>
+// ТЕКСТЫ И ВАРИАНТЫ
+const guest=new URLSearchParams(location.hash.slice(1)).get('to')?.trim().slice(0,40)
+const intro=(guest?guest+', утром':'Утром')+' 31-го я уже буду у тебя. Первым делом обниму. А дальше давай придумаем вместе!'
+
+const branches={
+ 'Сериал':['Какой сериал посмотрим?'],
+ 'Дорама':['Какую дораму включим?'],
+ 'Мультик':['Какой мультик посмотрим?','Клаус','Полярный экспресс','Снеговик-почтовик']
+}
+const questions=[
+ ['Что смотрим?',...Object.keys(branches)],null,
+ ['Новогодний фильм смотрим в любом случае. Какой?', 'Один дома','Ёлки','Карнавальная ночь'],
+ ['Что закажем?', 'Роллы','Пицца','Мак']
+]
+const labels=['Формат','Название','Новогодний фильм','Еда']
+const receiver='' // Необязательный HTTPS URL с путём /reply
+const key='new-year-2027-v3'+location.pathname
+const main=document.querySelector('main')
+let s={step:-1,a:[],draft:{},custom:false,edit:false},storage=true
+try{
+ const old=JSON.parse(localStorage.getItem(key))
+ if(old && Number.isInteger(old.step)&&old.step>=-1&&old.step<=4&&Array.isArray(old.a)&&old.draft&&
+ (old.step<1||Object.hasOwn(branches,old.a[0]))) s=old
+}catch{storage=false}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(s))}catch{storage=false}
+}
+function add(parent,tag,text='',cls=''){
+ const e=document.createElement(tag)
+ e.className=cls;e.textContent=text;parent.append(e);return e
+}
+function button(parent,text,action,cls=''){
+ const b=add(parent,'button',text,cls);b.setAttribute('aria-label',text);b.type='button';b.onclick=action;return b
+}
+function go(i,edit=false){
+ s.step=i;s.edit=edit;s.custom=false;save();render()
+}
+function answer(value){
+ const i=s.step,changed=i===0&&value!==s.a[0]
+ if(changed){delete s.a[1];delete s.draft[1]}
+ s.a[i]=value
+ if(s.edit&&!changed&&(i!==0||s.a[1])) go(4)
+ else go(i+1,s.edit)
+}
+function celebrate(){
+ if(!Element.prototype.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ const sky=add(document.body,'div')
+ sky.id='party'
+ sky.setAttribute('aria-hidden','true')
+ sky.style.cssText='position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5'
+ for(let j=0;j<68;j++){
+  const snow=j>=36,left=j%2===0
+  const p=add(sky,'i',snow?'❄':'')
+  const x=(left?1:-1)*(10+Math.random()*65)
+  const y=25+Math.random()*46
+  p.style.cssText='position:absolute;top:'+(snow?'-24px':'74%')+';left:'+(snow?Math.random()*100:left?0:100)+'%;'
+  if(snow)p.style.cssText+='font:normal '+(9+Math.random()*10)+'px serif;color:white'
+  else p.style.cssText+='width:6px;height:13px;border-radius:2px;background:'+['#ffcc6d','#88dfcb','#ff879e','#fff2cc'][j%4]
+  p.animate(snow?[
+   {transform:'translate(0,0)',opacity:0},
+   {opacity:.85,offset:.12},
+   {transform:'translate('+x/4+'vw,107vh) rotate(190deg)',opacity:0}
+  ]:[
+   {transform:'translate(0,0)',easing:'cubic-bezier(.16,.76,.36,1)'},
+   {transform:'translate('+x*.69+'vw,-'+y+'vh) rotate(260deg)',offset:.42,easing:'ease-in'},
+   {transform:'translate('+x+'vw,28vh) rotate(690deg)',opacity:0}
+  ],{duration:(snow?2200:1250)+Math.random()*600,delay:Math.random()*(snow?700:150),fill:'both'})
+ }
+ setTimeout(()=>sky.remove(),3600)
+}
+let progress=0
+function render(){
+ document.getElementById('party')?.remove()
+ main.replaceChildren()
+ const el=add(main,'section'),i=s.step
+ if(i<0){
+  el.className='cover'
+  add(el,'div','✦   31 ДЕКАБРЯ 2026   ✦','date')
+  el.append(document.querySelector('#scene').content.cloneNode(true))
+  add(el,'h1','Наш Новый год')
+  add(el,'p',intro)
+  button(el,'Собрать наш вечер  →',()=>go(0),'primary')
+ }else{
+  const nav=add(el,'nav')
+  button(nav,'← Назад',()=>{
+   if(s.custom){s.custom=false;save();render()}
+   else if(s.edit&&s.a[1])go(4)
+   else go(i-1,s.edit&&i>0)
+  },'plain')
+  add(nav,'span',i===4?'31 декабря 2026':(i+1)+' из 4')
+  const track=add(add(el,'div','','track'),'div')
+  track.style.setProperty('--old',progress+'%')
+  progress=Math.min(100,(i+1)*100/4)
+  track.style.width=progress+'%'
+  const mascot=add(track,'img');mascot.alt='';mascot.src='ryaf.png'
+  if(i===4)finish(el)
+  else{
+   const [q,...items]=i===1?branches[s.a[0]]:questions[i]
+   add(el,'h1',q)
+   if(i===2&&!s.custom)celebrate()
+   if(s.custom||i===1){
+    const form=add(el,'form')
+    const field=add(form,'input')
+    field.placeholder=i===1?'Напиши название':'Свой вариант';field.setAttribute('aria-label',field.placeholder)
+    field.maxLength=180;field.enterKeyHint='done';field.required=true
+    field.value=s.draft[i]??(i===1?s.a[i]||'':'')
+    field.oninput=()=>{field.setCustomValidity('');s.draft[i]=field.value;save()}
+    add(form,'button','Готово  →','primary')
+    if(i===1&&items.length){
+     add(el,'small','Или выбери новогодний мультик')
+     for(const title of items)button(el,title,()=>{s.draft[i]=title;answer(title)},'option')
+    }
+    form.onsubmit=e=>{
+     e.preventDefault()
+     if(field.value.trim())answer(field.value)
+     else{field.setCustomValidity('Напиши пару слов');field.reportValidity()}
+    }
+    if(s.custom||!items.length){field.focus();requestAnimationFrame(()=>field.scrollIntoView({block:'center'}))}
+   }else{
+
+    for(const v of items)button(el,v,()=>answer(v),'option'+(v===s.a[i]?' chosen':''))
+    if(i)button(el,'Свой вариант',()=>{s.custom=true;save();render()},'option'+(s.a[i]&&!items.includes(s.a[i])?' chosen':''))
+
+   }
+  }
+ }
+ if(!storage)add(el,'small','Браузер не сохраняет черновик. Оставь вкладку открытой.')
+ if(!s.custom&&(i!==1||s.a[0]==='Мультик')){const h=el.querySelector('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function finish(el){
+ add(el,'h1','Наш вечер вдвоём')
+ const lines=['31 декабря 2026 ♥']
+ labels.forEach((label,i)=>{
+  const row=add(el,'div','','row'),box=add(row,'div')
+  const value=s.a[i]
+  add(box,'small',label).style.margin='0'
+  add(box,'div',value)
+  button(row,'Изменить',()=>go(i,true),'plain').setAttribute('aria-label','Изменить — '+label)
+  lines.push(label+': '+value)
+ })
+ const text=lines.join('\n')
+ const status=add(el,'div');status.id='notice';status.setAttribute('role','status')
+ const data=JSON.stringify(s.a)
+ const send=button(el,'Отправить результат',async()=>{
+  if(!receiver){
+   if(navigator.share){
+    try{await navigator.share({text})}
+    catch(e){status.textContent=e.name==='AbortError'?'Отправка отменена.':'Скопируй ответы и пришли мне в чат.'}
+   }else el.querySelector('.copy').click()
+   return
+  }
+  send.disabled=true;send.textContent='Отправляю…'
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),12000)
+  try{
+   const r=await fetch(receiver,{method:'POST',credentials:'omit',redirect:'error',signal:controller.signal,
+    headers:{'Content-Type':'application/json'},body:data})
+   if(r.status!==201)throw Error()
+   send.textContent='Отправлено ♥'
+   status.textContent='Ряф передал твои ответы. До встречи!'
+  }catch{
+   status.textContent='Нет подтверждения. Скопируй ответы и пришли мне в чат.'
+   send.disabled=false;send.textContent='Отправить результат'
+  }finally{clearTimeout(timer)}
+ },'primary')
+ if(!receiver){
+  status.textContent=navigator.share?'Выбери меня в меню и отправь сообщение ♥':'Скопируй ответы и пришли мне в чат ♥'
+  if(!navigator.share)send.hidden=true
+ }
+ else status.textContent='По нажатию я получу твои четыре ответа.'
+ button(el,'Скопировать ответы',async()=>{
+  try{await navigator.clipboard.writeText(text);status.textContent='Скопировано. Вставь в чат и отправь ♥'}
+  catch{
+   status.textContent='Выдели текст и выбери «Скопировать».'
+   const area=add(status,'textarea');area.readOnly=true;area.rows=8;area.value=text
+   area.setAttribute('aria-label','Ответы для копирования');area.focus();area.select();area.setSelectionRange(0,text.length)
+  }
+ },navigator.share||receiver?'copy':'copy primary')
+ button(el,'Удалить черновик',()=>{
+  if(confirm('Удалить ответы на этом устройстве и начать заново?')){
+   s={a:[],draft:{}};go(-1)
+  }
+ },'plain')
+}
+render()
+</script></html>

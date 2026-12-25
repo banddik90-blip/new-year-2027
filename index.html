@@ -74,6 +74,48 @@ button.primary:before{animation:shine 6s ease-in-out infinite}
 @media(hover:hover){button:not(.plain):hover:before{animation:sweep .75s ease-out}button:hover{background-color:#fff2}}
 @keyframes sweep{to{transform:translateX(110%)}}
 }
+#snow{z-index:1}
+main{z-index:2}
+#pine{width:min(100%,1000px)}
+#night i{opacity:.9}
+#night:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 15% 28%,#ffb34735,transparent 28%),radial-gradient(ellipse at 88% 73%,#80faff33,transparent 28%)}
+.row .edit{border:1px solid #fff4;box-shadow:var(--edge);background:#fff1;border-radius:50%;width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center}
+.edit svg{width:19px;height:19px;stroke:var(--gold);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+textarea{resize:vertical;min-height:128px}
+.story img,.stamp{display:block;width:100%;height:auto;border-radius:20px;box-shadow:var(--edge)}
+.story img{aspect-ratio:1.5;object-fit:cover}
+.story figure{position:relative;margin:16px 0;overflow:hidden;border-radius:20px;background:#401225}
+.story figure:after{content:'✦';position:absolute;bottom:15%;left:50%;color:#fff3b1;font-size:30px;text-shadow:0 0 16px gold}
+.story p{margin:8px auto}
+.story h1{margin-bottom:10px}
+.timer{height:4px;background:#ffffff29;overflow:hidden;border-radius:4px;margin:18px 0 4px}
+.timer i{display:block;height:100%;background:var(--gold);transform-origin:left}
+.chapter{font-size:12px;letter-spacing:1.8px;color:#ffe1ac;text-transform:uppercase;margin-top:12px}
+.stamp{max-height:144px;object-fit:cover;object-position:50% 49%;margin:12px 0}
+#notice:not(:empty){padding:10px;border-radius:14px;background:#380c2566}
+@media(min-width:700px){body{padding-top:120px}main{width:min(100%,478px)}#snow i{font-size:20px!important}section{padding:30px}#night i{transform:scale(1.7)}}
+@media(prefers-reduced-motion:no-preference){
+ .story figure{animation:unfold .9s cubic-bezier(.16,.83,.3,1) both}
+ @keyframes unfold{from{clip-path:inset(48% 0 round 20px);opacity:.2}to{clip-path:inset(0 round 20px);opacity:1}}
+ .story figure:after{animation:magic 2.4s ease-out infinite}
+ @keyframes magic{0%{opacity:0;transform:translateY(12px) scale(.5)}30%{opacity:1}100%{opacity:0;transform:translateY(-120px) rotate(140deg)}}
+ .story h1,.story p{animation:appear .72s .6s both}
+ .story p{animation-delay:1.45s}
+ .timer i{animation:countdown 7s linear both}
+ @keyframes countdown{from{transform:scaleX(0)}}
+ #night:after{animation:aurora 6s ease-in-out infinite alternate}
+ @keyframes aurora{to{transform:translate(12%,8%) scale(1.3)}}
+ #snow i{animation-duration:calc(var(--speed)*.65)}
+ button.option:before{animation:sweep 1.15s ease-out both}
+ button.option:nth-of-type(2){animation-delay:.11s}
+ button.option:nth-of-type(3){animation-delay:.22s}
+ button.option:nth-of-type(4){animation-delay:.33s}
+ @media(hover:hover){
+  button:not(.plain):hover{background-image:radial-gradient(ellipse 180px 110px at var(--mx,50%) var(--my,50%),#fff6,transparent 85%),linear-gradient(115deg,#abffff35,#ffc8682b);transform:translateY(-2px);box-shadow:var(--edge),0 0 22px #ffc48440}
+  .primary:hover{background-color:#ffe8b7!important}
+  button:not(.plain):active{transform:scale(.965)}
+ }
+}
 </style>
 <body><div id="night" aria-hidden="true"></div><div id="snow" aria-hidden="true"></div><svg id="pine" viewBox="0 0 420 55" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="warm"><stop stop-color="#fff3ac"/><stop offset=".25" stop-color="#ffbf51" stop-opacity=".65"/><stop offset="1" stop-color="#ff9844" stop-opacity="0"/></radialGradient><g id="twig"><path d="M-5 0Q35 16 83 11" stroke="#67472d" fill="none"/><path d="M0 0l12 -9m-12 9l11 12" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M3 1l11 -10m-11 10l10 11" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M6 2l10 -11m-10 11l9 10" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M9 3l9 -12m-9 12l8 9" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M12 4l8 -9m-8 9l7 8" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M15 5l7 -10m-7 10l11 7" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M18 6l12 -11m-12 11l10 12" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M21 7l11 -12m-11 12l9 11" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M24 8l10 -9m-10 9l8 10" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M27 8l9 -10m-9 10l7 9" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M30 9l8 -11m-8 11l11 8" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M33 10l7 -12m-7 12l10 7" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M36 10l12 -9m-12 9l9 12" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M39 11l11 -10m-11 10l8 11" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M42 11l10 -11m-10 11l7 10" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M45 12l9 -12m-9 12l11 9" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M48 12l8 -9m-8 9l10 8" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M51 12l7 -10m-7 10l9 7" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M54 12l12 -11m-12 11l8 12" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M57 12l11 -12m-11 12l7 11" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M60 12l10 -9m-10 9l11 10" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M63 12l9 -10m-9 10l10 9" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M66 12l8 -11m-8 11l9 8" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M69 12l7 -12m-7 12l8 7" stroke="#397669" stroke-width="2" stroke-linecap="round"/><path d="M72 12l12 -9m-12 9l7 12" stroke="#245050" stroke-width="2" stroke-linecap="round"/><path d="M75 12l11 -10m-11 10l11 11" stroke="#428376" stroke-width="2" stroke-linecap="round"/><path d="M78 12l10 -11m-10 11l10 10" stroke="#75a18a" stroke-width="2" stroke-linecap="round"/><path d="M81 11l9 -12m-9 12l9 9" stroke="#397669" stroke-width="2" stroke-linecap="round"/></g></defs><path d="M-5 3Q105 67 210 8Q315 67 425 3" stroke="#49231e" stroke-width="1.5" fill="none"/><use href="#twig"/><use href="#twig" transform="rotate(32)"/><use href="#twig" transform="translate(420) scale(-1 1)"/><use href="#twig" transform="translate(420) scale(-1 1) rotate(32)"/><g transform="translate(10 9) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(35 21) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(60 30) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.06s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(85 35) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.59s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(110 36) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-2.12s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(135 34) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(160 29) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(185 20) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.06s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(210 8) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.59s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(235 20) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-2.12s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(260 29) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(285 34) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(310 36) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.06s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(335 35) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-1.59s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g><g transform="translate(360 30) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-2.12s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fff2c0"/></g></g><g transform="translate(385 21) rotate(12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#fffbd4"/></g></g><g transform="translate(410 9) rotate(-12)"><path d="M0 -1V6" stroke="#bc9260" stroke-width="4"/><g class="bulb" style="animation-delay:-0.53s"><circle cy="9" r="20" fill="url(#warm)"/><ellipse cy="9" rx="3.3" ry="5.6" fill="#ffdc99"/></g></g></svg>
 <template id="scene"><div class="glow"><div class="orb"><img src="ryaf.png" width="1024" height="1536" alt="Ряф в новогодней шапочке с сердцем в лапках"><div class="flurry" aria-hidden="true"></div></div></div></template>
@@ -90,12 +132,20 @@ const branches={
 }
 const questions=[
  ['Что смотрим?',...Object.keys(branches)],null,
- ['Новогодний фильм смотрим в любом случае. Какой?', 'Один дома','Ёлки','Карнавальная ночь'],
- ['Что закажем?', 'Роллы','Пицца','Мак']
+ ['Какой у тебя любимый новогодний фильм?'],
+ ['Что закажем?', 'Роллы','Пицца','Мак'],
+ ['Чем для тебя пахнет Новый год?', 'Мандаринами','Хвоей','Имбирным печеньем','Морозным воздухом'],
+ ['Какой Новый год тебе особенно запомнился?'],
+ ['Какую традицию заведём только для нас?', 'Каждый год делать одно фото в том же месте','Писать друг другу письма на следующий декабрь','Выбирать новую игрушку на ёлку'],
+ ['Какой момент ты мечтаешь пережить со мной в 2027-м?']
 ]
-const labels=['Формат','Название','Новогодний фильм','Еда']
-const receiver='' // Необязательный HTTPS URL с путём /reply
-const key='new-year-2027-v3'+location.pathname
+const labels=['Формат','Название','Любимый новогодний фильм','Еда','Запах праздника','Яркое воспоминание','Наша традиция','Мечта на 2027 год']
+const chapters=['Кино вдвоём','Кино вдвоём','Обязательно к просмотру','На двоих','Атмосфера','Из твоего альбома','Наш первый раз','Под бой курантов']
+const hints={1:'Напиши название',2:'Название фильма',5:'Может, какой-то подарок, смешной случай или человек рядом…',7:'Я хочу, чтобы мы…'}
+const size=labels.length
+const ticket=new URLSearchParams(location.hash.slice(1)).get('invite')||''
+const receiver=location.hostname!=='banddik90-blip.github.io'&&/^[0-9a-f-]{36}$/.test(ticket)?'/api/reply':''
+const key='new-year-2027-v6'+location.pathname+ticket.slice(0,12)
 const main=document.querySelector('main')
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)')
 function pulse(pattern){
@@ -119,7 +169,7 @@ for(let j=0;j<26;j++){
  const b=add(night,'i')
  b.style.cssText='left:'+(Math.random()*104-6)+'%;top:'+Math.random()*100+'%;--size:'+(23+Math.random()*100)+'px'
 }
-flakes(document.getElementById('snow'),42)
+flakes(document.getElementById('snow'),64)
 function gloss(e){
  const b=e.target.closest('button')
  if(!b||b.disabled||motion.matches||!Element.prototype.animate)return
@@ -147,7 +197,7 @@ function completed(el,pattern){
 let s={step:-1,a:[],draft:{},custom:false,edit:false},storage=true
 try{
  const old=JSON.parse(localStorage.getItem(key))
- if(old && Number.isInteger(old.step)&&old.step>=-1&&old.step<=4&&Array.isArray(old.a)&&old.draft&&
+ if(old && Number.isInteger(old.step)&&old.step>=-1&&old.step<=size&&Array.isArray(old.a)&&old.draft&&
  (old.step<1||Object.hasOwn(branches,old.a[0]))) s=old
 }catch{storage=false}
 function save(){
@@ -167,7 +217,7 @@ function answer(value){
  const i=s.step,changed=i===0&&value!==s.a[0]
  if(changed){delete s.a[1];delete s.draft[1]}
  s.a[i]=value
- if(s.edit&&!changed&&(i!==0||s.a[1])) go(4)
+ if(s.edit&&!changed&&(i!==0||s.a[1])) go(size)
  else go(i+1,s.edit)
 }
 function celebrate(){
@@ -196,45 +246,84 @@ function celebrate(){
  }
  setTimeout(()=>sky.remove(),3600)
 }
+function story(){
+ main.replaceChildren()
+ const el=add(main,'section','','story')
+ add(el,'div','✦   ПИСЬМО ОТ РЯФА   ✦','date')
+ const pic=add(add(el,'figure'),'img')
+ pic.src='letter.png';pic.alt='Ряф с письмом у ёлки'
+ const h=add(el,'h1','Привет! Это я, Ряф.')
+ h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
+ add(el,'p','У меня для тебя маленький тест. Восемь вопросов про вас двоих и про то, что делает Новый год твоим.')
+ add(el,'small','Правильных ответов нет. А перед отправкой всё можно поправить ♥')
+ let timer
+ function next(){clearTimeout(timer);if(el.isConnected)go(0)}
+ if(!motion.matches){
+  add(add(el,'div','','timer'),'i')
+  celebrate()
+  timer=setTimeout(next,7000)
+ }
+ button(el,motion.matches?'Начать':'Пропустить вступление',next,'plain')
+}
+function pencil(row,label,i){
+ const edit=button(row,'',()=>go(i,true),'edit')
+ edit.setAttribute('aria-label','Изменить — '+label)
+ edit.title='Изменить'
+ edit.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16.8 3.2a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8 20l-5 1zM14.4 5.6l4 4M4 16l4 4"/></svg>'
+}
+main.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||motion.matches)return
+ const b=e.target.closest('button')
+ if(!b)return
+ const r=b.getBoundingClientRect()
+ b.style.setProperty('--mx',e.clientX-r.left+'px')
+ b.style.setProperty('--my',e.clientY-r.top+'px')
+})
+
 let progress=0
 function render(){
  document.getElementById('party')?.remove()
  main.replaceChildren()
  const el=add(main,'section'),i=s.step
  if(i<0){
+  const preload=new Image();preload.src='letter.png'
   el.className='cover'
   add(el,'div','✦   31 ДЕКАБРЯ 2026   ✦','date')
   el.append(document.querySelector('#scene').content.cloneNode(true))
   flakes(el.querySelector('.flurry'),17)
   add(el,'h1','Наш Новый год')
   add(el,'p',intro)
-  button(el,'Собрать наш вечер  →',()=>go(0),'primary')
+  button(el,'Собрать наш вечер  →',story,'primary')
  }else{
   const nav=add(el,'nav')
   button(nav,'← Назад',()=>{
    if(s.custom){s.custom=false;save();render()}
-   else if(s.edit&&s.a[1])go(4)
+   else if(s.edit&&s.a[1])go(size)
    else go(i-1,s.edit&&i>0)
   },'plain')
-  add(nav,'span',i===4?'31 декабря 2026':(i+1)+' из 4')
+  add(nav,'span',i===size?'31 декабря 2026':(i+1)+' из '+size)
   const track=add(add(el,'div','','track'),'div')
   track.style.setProperty('--old',progress+'%')
-  progress=Math.min(100,(i+1)*100/4)
+  progress=Math.min(100,(i+1)*100/size)
   track.style.width=progress+'%'
   const mascot=add(track,'img');mascot.alt='';mascot.src='ryaf.png'
-  if(i===4)finish(el)
+  if(i===size)finish(el)
   else{
    const [q,...items]=i===1?branches[s.a[0]]:questions[i]
+   add(el,'div',chapters[i],'chapter')
    add(el,'h1',q)
+   if(i===2)add(el,'p','Новогодний фильм смотрим обязательно. В этот раз включим твой любимый ♥')
+   if(i===5)add(el,'p','Расскажи мне один момент, который хочется сохранить. Можно совсем коротко.')
    if(i===2&&!s.custom)celebrate()
-   if(s.custom||i===1){
+   if(s.custom||hints[i]){
     const form=add(el,'form')
-    const field=add(form,'input')
-    field.placeholder=i===1?'Напиши название':'Свой вариант';field.setAttribute('aria-label',field.placeholder)
-    field.maxLength=180;field.enterKeyHint='done';field.required=true
-    field.value=s.draft[i]??(i===1?s.a[i]||'':'')
+    const field=add(form,i===5||i===7?'textarea':'input')
+    field.placeholder=hints[i]||'Свой вариант';field.setAttribute('aria-label',field.placeholder)
+    field.maxLength=i===5||i===7?900:180;field.enterKeyHint=i===5||i===7?'enter':'done';field.required=true
+    field.value=s.draft[i]??(hints[i]&&s.a[i]!=='Оставлю на потом'?s.a[i]||'':'')
     field.oninput=e=>{typePulse(e);field.setCustomValidity('');s.draft[i]=field.value;save()}
     add(form,'button','Готово  →','primary')
+    if(i===5||i===7)button(el,'Оставлю на потом',()=>answer('Оставлю на потом'),'plain')
     if(i===1&&items.length){
      add(el,'small','Или выбери новогодний мультик')
      for(const title of items)button(el,title,()=>{s.draft[i]=title;answer(title)},'option')
@@ -244,7 +333,7 @@ function render(){
      if(field.value.trim())answer(field.value)
      else{field.setCustomValidity('Напиши пару слов');field.reportValidity()}
     }
-    if(s.custom||!items.length){field.focus();requestAnimationFrame(()=>field.scrollIntoView({block:'center'}))}
+    if(s.custom||(i===1&&!items.length)){field.focus();requestAnimationFrame(()=>field.scrollIntoView({block:'center'}))}
    }else{
 
     for(const v of items)button(el,v,()=>answer(v),'option'+(v===s.a[i]?' chosen':''))
@@ -258,41 +347,40 @@ function render(){
 }
 function finish(el){
  add(el,'h1','Наш вечер вдвоём')
+ const pic=add(el,'img','','stamp');pic.alt='Ряф с новогодним письмом';pic.src='letter.png'
+ if(!s.sent)add(el,'small','Проверь ответы. Нажми на карандаш, если захочешь что-то изменить.')
  const lines=['31 декабря 2026 ♥']
  labels.forEach((label,i)=>{
   const row=add(el,'div','','row'),box=add(row,'div')
   const value=s.a[i]
   add(box,'small',label).style.margin='0'
   add(box,'div',value)
-  button(row,'Изменить',()=>go(i,true),'plain').setAttribute('aria-label','Изменить — '+label)
+  pencil(row,label,i)
   lines.push(label+': '+value)
  })
  const text=lines.join('\n')
  const status=add(el,'div');status.id='notice';status.setAttribute('role','status')
- const data=JSON.stringify(s.a)
+ const data=JSON.stringify({ticket,answers:s.a})
  const send=button(el,'Отправить результат',async()=>{
-  if(!receiver){
-   status.textContent=''
-   if(navigator.share){
-    try{await navigator.share({text});completed(send,[18,55,28])}
-    catch(e){status.textContent=e.name==='AbortError'?'Отправка отменена.':'Скопируй ответы и пришли мне в чат.'}
-   }else await copyAnswers('Меню отправки недоступно. Ответы скопированы для отправки в чат.')
-   return
-  }
-  send.disabled=true;send.textContent='Отправляю…'
+  if(!receiver){status.textContent='Это просмотр открытки. Для отправки нужна личная ссылка.';return}
+  el.querySelectorAll('button').forEach(b=>b.disabled=true);send.textContent='Отправляю…'
   const controller=new AbortController()
   const timer=setTimeout(()=>controller.abort(),12000)
   try{
    const r=await fetch(receiver,{method:'POST',credentials:'omit',redirect:'error',signal:controller.signal,
     headers:{'Content-Type':'application/json'},body:data})
+   if(r.status===409){el.querySelectorAll('button').forEach(b=>b.disabled=false);send.disabled=true;status.textContent='По этому приглашению уже есть ответ. Повторно ничего не отправлено.';send.textContent='Приглашение использовано';return}
    if(r.status!==201)throw Error()
    send.textContent='Отправлено ♥';completed(send,[18,55,28])
-   status.textContent='Ряф передал твои ответы. До встречи!'
+   status.textContent='Ряф передал твои ответы. До встречи!';s.sent=true;save();render();celebrate()
   }catch{
-   status.textContent='Нет подтверждения. Скопируй ответы и пришли мне в чат.'
-   send.disabled=false;send.textContent='Отправить результат'
+   status.textContent='Нет подтверждения. Проверь соединение и попробуй ещё раз.'
+   el.querySelectorAll('button').forEach(b=>b.disabled=false);send.textContent='Отправить результат'
   }finally{clearTimeout(timer)}
  },'primary')
+ if(!receiver){send.hidden=true;status.textContent='Предпросмотр · для отправки нужна личная ссылка.'}
+ else if(s.sent===true){send.hidden=true;status.textContent='Письмо сохранено ♥';el.querySelectorAll('.edit,nav button').forEach(b=>b.hidden=true)}
+ else status.textContent='Твои ответы увидит автор приглашения. Отправить можно один раз.'
  button(el,'Скопировать ответы',()=>copyAnswers('Скопировано ♥'),'copy')
  async function copyAnswers(message){
   try{await navigator.clipboard.writeText(text);status.textContent=message;completed(status,15)}

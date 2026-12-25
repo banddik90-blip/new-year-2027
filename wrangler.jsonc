@@ -1,0 +1,19 @@
+{
+  "name": "winter-letters-2027",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-15",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "winter-letters-2027",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Новогодняя почта</title>
+<style>*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#320d21;color:#fff4db;max-width:640px;margin:auto;padding:20px}h1{font:38px Georgia}button,input,textarea,article{font:inherit;width:100%;margin:7px 0;padding:13px;border:1px solid #fff4;border-radius:16px;color:inherit;background:#ffffff0e}button{background:#ffdfaa;color:#61152a;cursor:pointer;font-weight:650}small,dt{color:#ffd198}dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:2px 0 16px}textarea{min-height:110px}</style>
+<h1>Новогодняя почта</h1>
+<form><label>Пароль владельца<input type="password" autocomplete="current-password" required></label><button>Посмотреть ответы</button></form>
+<div id="tools" hidden><label>Обращение в открытке<input maxlength="40" placeholder="Имя"></label><button id="invite">Создать приглашение</button><button id="refresh">Обновить ответы</button><button id="exit">Выйти</button></div>
+<p role="status"></p><div id="link"></div><main></main>
+<script>
+const $=q=>document.querySelector(q), msg=$('p'), list=$('main'), link=$('#link')
+let password=''
+function add(box,tag,value){const el=document.createElement(tag);el.textContent=value;box.append(el);return el}
+async function request(action){
+ const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password}),credentials:'omit',redirect:'error'})
+ if(!r.ok)throw Error(r.status===403?'Проверь пароль.':'Почта недоступна. Проверь настройку Worker, пароля и D1.')
+ return r.json()
+}
+function copyBox(box,text,label){
+ const area=add(box,'textarea',text);area.readOnly=true
+ add(box,'button',label).onclick=async()=>{try{await navigator.clipboard.writeText(text);msg.textContent='Скопировано'}catch{area.select();msg.textContent='Скопируй выделенный текст.'}}
+}
+async function refresh(){
+ msg.textContent='Проверяю почту…'
+ try{
+  const rows=await request('list')
+  $('form').hidden=true;$('#tools').hidden=false
+  list.replaceChildren();msg.textContent=rows.length?'Получено писем — '+rows.length:'Пока писем нет.'
+  for(const entry of rows){
+   const a=entry.answers,box=add(list,'article','')
+   add(box,'small',new Date(entry.received.replace(' ','T')+'Z').toLocaleString('ru-RU'))
+   const dl=add(box,'dl','')
+   ;['Формат','Название','Любимый фильм','Еда','Запах праздника','Воспоминание','Традиция','Мечта'].forEach((label,i)=>{add(dl,'dt',label);add(dl,'dd',a[i])})
+   const ideas=add(box,'details','');add(ideas,'summary','Идеи для иллюстраций')
+   const lines=['Ряф, вязаный мятный динозаврик в красном колпаке с жёлтым жабо. Тёплая зимняя миниатюра, мягкий свет гирлянды, без надписей.',
+    'Вечер вдвоём. '+a[0]+' «'+a[1]+'», любимое кино «'+a[2]+'». На столе — '+a[3]+'. Атмосфера — '+a[4]+'.',
+    ...[5,6,7].filter(i=>a[i]!=='Оставлю на потом').map(i=>['Воспоминание','Традиция','Мечта'][i-5]+' — '+a[i])]
+   copyBox(ideas,lines.join('\n\n'),'Скопировать идеи')
+  }
+ }catch(e){msg.textContent=e.message}
+}
+$('form').onsubmit=e=>{e.preventDefault();password=$('form input').value;$('form input').value='';refresh()}
+$('#invite').onclick=async()=>{
+ try{
+  const {ticket}=await request('invite')
+  const url=new URL('/',location.origin)
+  url.hash=new URLSearchParams({to:$('#tools input').value.trim(),invite:ticket})
+  link.replaceChildren();copyBox(link,url.href,'Скопировать личную ссылку')
+  msg.textContent='Сохрани ссылку сейчас. Кто откроет её первым, сможет отправить одно письмо.'
+ }catch(e){msg.textContent=e.message}
+}
+$('#refresh').onclick=refresh
+$('#exit').onclick=()=>location.reload()
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+</script></html>

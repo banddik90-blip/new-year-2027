@@ -2,7 +2,7 @@
 <html lang="ru"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#64112a">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Наше 31 декабря</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="ryaf.png"><title>Наше 31 декабря</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;color:#ffefd6;background:radial-gradient(ellipse at 50% 30%,#96243b,#64112a 70%,#430f20);font:17px/1.45 system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding: max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
@@ -18,11 +18,11 @@ p{margin:14px auto 22px;max-width:34ch;text-wrap:pretty}
 .glow:after{top:65%;left:84%;font-size:20px}
 button:disabled{opacity:.65}
 #notice{margin:12px 0}
-.track img{position:absolute;height:55px;bottom:-6px;right:0}
+.track img{position:absolute;height:48px;bottom:1px;right:0}
 .track{margin-top:30px}
 .track div:after{display:none}
 button,input,textarea{font:inherit;color:inherit;width:100%;border-radius:16px;border:1px solid #ffddb784;background:#510f2477;padding:13px 15px;min-height:52px;margin:5px 0}
-button{cursor:pointer;touch-action:manipulation;font-weight:550}
+button[hidden]{display:none}button{cursor:pointer;touch-action:manipulation;font-weight:550}
 button:active,.chosen{background:#ffefd629;border-color:#fff1d2}
 button:focus-visible,input:focus-visible{outline:3px solid #ffcb71;outline-offset:2px}
 .primary{color:#70162d;background:#fff0d6;border:none;font-weight:700;box-shadow:0 5px 0 #440e1d55}
@@ -31,7 +31,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #ffcb71;outline-offse
 nav,.option,.row{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px}
 nav button,.row button{width:auto;flex:none}
 nav,small{font-size:14px;color:#f9d5bd}
-.track{height:3px;background:#ffffff30;margin:6px 0 28px}
+.track{height:3px;background:#ffffff30;margin:42px 0 28px}
 .track div{height:100%;background:#ffcf8d;position:relative}
 .track div:after{content:"✦";position:absolute;right:-6px;top:-11px;color:#ffcf8d}
 .option:after{content:"›";font:24px/1 Georgia;color:#ffda99}
@@ -42,6 +42,8 @@ nav,small{font-size:14px;color:#f9d5bd}
 input,textarea{background:#fff5e6;color:#57162a}
 small{display:block;margin:10px auto}
 @media(prefers-reduced-motion:no-preference){
+.glow img{animation:float 3s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-5px)}}
 section{animation:appear .43s cubic-bezier(.2,.7,.2,1) both}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}}
 .glow:before,.glow:after{animation:sparkle 2.8s ease-in-out infinite alternate}

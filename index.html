@@ -205,10 +205,11 @@ function finish(el){
  const data=JSON.stringify(s.a)
  const send=button(el,'Отправить результат',async()=>{
   if(!receiver){
+   status.textContent=''
    if(navigator.share){
     try{await navigator.share({text})}
     catch(e){status.textContent=e.name==='AbortError'?'Отправка отменена.':'Скопируй ответы и пришли мне в чат.'}
-   }else el.querySelector('.copy').click()
+   }else await copyAnswers('Меню отправки недоступно. Ответы скопированы для отправки в чат.')
    return
   }
   send.disabled=true;send.textContent='Отправляю…'
@@ -225,19 +226,15 @@ function finish(el){
    send.disabled=false;send.textContent='Отправить результат'
   }finally{clearTimeout(timer)}
  },'primary')
- if(!receiver){
-  status.textContent=navigator.share?'Выбери меня в меню и отправь сообщение ♥':'Скопируй ответы и пришли мне в чат ♥'
-  if(!navigator.share)send.hidden=true
- }
- else status.textContent='По нажатию я получу твои четыре ответа.'
- button(el,'Скопировать ответы',async()=>{
-  try{await navigator.clipboard.writeText(text);status.textContent='Скопировано. Вставь в чат и отправь ♥'}
+ button(el,'Скопировать ответы',()=>copyAnswers('Скопировано ♥'),'copy')
+ async function copyAnswers(message){
+  try{await navigator.clipboard.writeText(text);status.textContent=message}
   catch{
    status.textContent='Выдели текст и выбери «Скопировать».'
    const area=add(status,'textarea');area.readOnly=true;area.rows=8;area.value=text
    area.setAttribute('aria-label','Ответы для копирования');area.focus();area.select();area.setSelectionRange(0,text.length)
   }
- },navigator.share||receiver?'copy':'copy primary')
+ }
  button(el,'Удалить черновик',()=>{
   if(confirm('Удалить ответы на этом устройстве и начать заново?')){
    s={a:[],draft:{}};go(-1)
